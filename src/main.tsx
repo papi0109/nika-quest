@@ -102,7 +102,7 @@ function App() {
           <Particles motion={animate}/>
           <svg aria-hidden="true" viewBox="0 0 50 16" className="cloud"><path fill="#e4fbff" d="M0 12h7V8h8V4h5V0h11v4h8v4h6v4h5v4H0z"/><path fill="#fff" d="M12 10h9V6h12v4h7v3H12z"/></svg>
           <div className="world-hud">
-            <div className="hud-character"><Sprite kind="hero"/><div><span>CURRENT JOB</span><strong>Engineering Manager</strong><div className="hud-vitals" aria-hidden="true"><span>♥ ♥ ♥</span><i/></div></div></div>
+            <div className="hud-character"><Sprite kind="face"/><div><span>CURRENT JOB</span><strong>Engineering Manager</strong><div className="hud-vitals" aria-hidden="true"><span>♥ ♥ ♥</span><i/></div></div></div>
             <div className="progress" role="status" aria-label={`探索進捗 ${visited.length}/5`}><Icon name="gem"/><div><span>探索進捗</span><strong>{visited.length} / 5</strong></div></div>
           </div>
           <div className="hero-title">

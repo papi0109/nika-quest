@@ -59,7 +59,6 @@ h1 { margin:0; font: 700 clamp(39px,8vw,114px)/.97 var(--pixel); letter-spacing:
 .hero-sprite { animation: idle 2.6s steps(2,jump-none) infinite; }
 .cat-sprite { animation: tail 2.2s steps(2,jump-none) infinite; transform-origin:bottom center; }
 .blink { animation: blink 5s step-end infinite; }
-.cape { animation: cape .85s steps(2,jump-none) infinite alternate; }
 .walking .hero-sprite, .walking .cat-sprite { animation: walk .12s steps(2,jump-none) infinite alternate; }
 .hero-sprite.jump, .cat-react { animation: jump .48s ease-out both; }
 .heart-bubble { position:absolute; z-index:2; top:-24px; left:32%; padding:1px 5px; color:#a92358; background:#fff2f2; border:2px solid var(--ink); border-radius:5px; font-size:14px; line-height:1.1; }
@@ -165,7 +164,6 @@ footer a { font-size:13px; }
 @keyframes walk { to { transform:translateY(-6px) rotate(-2deg); } }
 @keyframes tail { 50% { transform:skewX(-3deg); } }
 @keyframes blink { 0%, 92%, 100% { opacity:0; } 93%, 96% { opacity:1; } }
-@keyframes cape { to { transform:translate(-1px,-1px); } }
 @keyframes jump { 40% { transform:translateY(-13px); } }
 @keyframes heart { 45% { transform:translateY(-8px) scale(1.3); } }
 @keyframes shimmer { from { opacity:0; } to { opacity:.75; transform:translateX(14px); } }
@@ -208,14 +206,12 @@ footer a { font-size:13px; }
   .party { bottom:13%; }
   .village-nav { margin-top:-32px; }
 }
-.blink, .wave { opacity:0; }
-.jump .wave { animation: wave .48s steps(3); transform-origin:24px 17px; }
+.blink { opacity:0; }
 .tail-tip { animation: swish 1s steps(2) infinite alternate; transform-origin:14px 9px; }
 .scenery-details { position:absolute; bottom:0; left:8%; width:84%; height:56px; pointer-events:none; }
 .meadow-flowers { transform-origin:50% 100%; animation:sway 2.5s steps(3) infinite alternate; }
 .pennant { transform-origin:184px 5px; animation:sway .9s steps(3) infinite alternate; }
 .window-glow { animation:glow 3s steps(2) infinite alternate; }
-@keyframes wave { 0%, 85% { opacity:1; } 45% { opacity:1; transform:rotate(22deg); } }
 @keyframes swish { to { transform:rotate(13deg); } }
 @keyframes sway { to { transform:skewX(5deg); } }
 @keyframes glow { from { opacity:.25; } to { opacity:.85; } }
