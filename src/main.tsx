@@ -154,7 +154,7 @@ function App() {
               openWelcome()
             }}><Sprite key={greeting} kind="hero" className={greeting ? 'hero-sprite jump' : 'hero-sprite'}/></button>
             <button className="cat-button" aria-label="白い猫をなでる" onClick={() => setCatBounce(catBounce + 1)}>
-              <span key={catBounce} className={catBounce ? 'cat-react' : ''}><span className="heart-bubble" aria-hidden="true">♥</span><Sprite kind="cat" className="cat-sprite"/></span>
+              <span key={catBounce} className={catBounce ? 'cat-react' : ''}><Sprite kind="cat" className="cat-sprite"/></span>
             </button>
           </div>
           <span className="water-shine" aria-hidden="true"/>

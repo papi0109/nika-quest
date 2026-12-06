@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <title>NIKA QUEST の白猫</title>
+  <path fill="#302446" d="M2 0h12v1h1v1h1v12h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1z"/>
+  <path fill="#ffda76" d="M2 1h12v1h1v12h-1v1H2v-1H1V2h1z"/>
+  <path fill="#fff0ac" d="M3 2h10v1H3zm-1 1h1v10H2z"/>
+  <path fill="#e79c58" d="M13 4h1v9h-1zm-9 9h9v1H4z"/>
+  <path fill="#362840" d="M3 3h2v1h1v1h4V4h1V3h2v4h1v4h-1v1h-1v1H4v-1H3v-1H2V7h1z"/>
+  <path fill="#d1c2d5" d="M4 4h1v1h1v1h4V5h1V4h1v3h1v4h-1v1H4v-1H3V7h1z"/>
+  <path fill="#fff8e9" d="M4 7h1V6h6v1h1v4H4z"/>
+  <path fill="#dd8f9f" d="M4 5h1v1H4zm7 0h1v1h-1zm-4 4h2v1H7z"/>
+  <path fill="#f2afb0" d="M4 9h1v1H4zm7 0h1v1h-1z"/>
+  <path fill="#362840" d="M5 7h1v2H5zm5 0h1v2h-1zM8 10h1v1H8z"/>
+</svg>

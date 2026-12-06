@@ -70,8 +70,6 @@ h1 { margin:0; font: 700 clamp(39px,8vw,114px)/.97 var(--pixel); letter-spacing:
 .walking .cat-sprite { animation:trot .12s steps(2) infinite alternate; }
 .hero-sprite.jump { animation:jump .48s ease-out, hero-idle 2.8s .48s steps(3) infinite; }
 .cat-react { animation:cat-pounce .46s ease-out; }
-.heart-bubble { position:absolute; z-index:2; top:-24px; left:32%; padding:1px 5px; color:#a92358; background:#fff2f2; border:2px solid var(--ink); border-radius:5px; font-size:14px; line-height:1.1; }
-.cat-react .heart-bubble { animation: heart .55s ease-out; }
 .water-shine { position:absolute; bottom:10%; right:13%; width:35px; height:3px; background:#d4ffff; box-shadow: 13px 8px #d4ffff, -10px 13px #a4fff9; animation: shimmer 2.5s steps(3) infinite alternate; }
 .treasure { position:absolute; right:5%; bottom:6%; width:44px; height:44px; display:grid; place-items:center; background:none; border:0; filter: drop-shadow(1px 2px #fff5be); }
 .treasure svg { width:29px; color:#3b294c; fill:#edab53; }
@@ -178,7 +176,6 @@ footer a { font-size:13px; }
 @keyframes tail-swish { from { transform:rotate(-11deg); } to { transform:rotate(12deg); } }
 @keyframes jump { 17% { transform:scale(1.05,.92); } 48% { transform:translateY(-13px); } 86% { transform:scale(1.04,.95); } }
 @keyframes cat-pounce { 18% { transform:scale(1.08,.89); } 49% { transform:translateY(-9px) scale(.96,1.05); } 87% { transform:scale(1.05,.94); } }
-@keyframes heart { 45% { transform:translateY(-8px) scale(1.3); } }
 @keyframes shimmer { from { opacity:0; } to { opacity:.75; transform:translateX(14px); } }
 @keyframes unlock { 48% { transform:translateY(-4px) rotate(-7deg); } }
 @keyframes appear { from { opacity:.55; } }
