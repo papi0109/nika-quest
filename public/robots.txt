@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://papi0109.github.io/nika-quest/sitemap.xml
