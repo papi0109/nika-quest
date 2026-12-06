@@ -209,7 +209,6 @@ footer a { font-size:13px; }
   .village-nav { margin-top:-32px; }
 }
 .blink, .wave { opacity:0; }
-.typing { opacity:.3; animation: shimmer 1.4s steps(2) infinite alternate; }
 .jump .wave { animation: wave .48s steps(3); transform-origin:24px 17px; }
 .tail-tip { animation: swish 1s steps(2) infinite alternate; transform-origin:14px 9px; }
 .scenery-details { position:absolute; bottom:0; left:8%; width:84%; height:56px; pointer-events:none; }
