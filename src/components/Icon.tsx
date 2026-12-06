@@ -1,4 +1,5 @@
 const icons: Record<string,string> = {
+  'arrow-up':'M12 20V5m-7 7 7-7 7 7',
   home:'M3 11l9-8 9 8h-3v9H6v-9z M10 20v-6h4v6',
   flask:'M9 3h6m-5 0v7l-5 7v3h14v-3l-5-7V3M8 14h8',
   sword:'M5 20l5-5m-4-4 7 7m-4-5 9-10h3v3L11 16',

@@ -232,3 +232,27 @@ footer a { font-size:13px; }
   .scene { background-image:none; }
   .scene::before { mask-image:linear-gradient(transparent 37%,#000 58%); }
 }
+
+.exploration-return {
+  position:fixed;
+  z-index:6;
+  right:max(12px,env(safe-area-inset-right));
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  display:grid;
+  grid-template-columns:25px auto;
+  align-items:center;
+  gap:4px 7px;
+  padding:6px 8px;
+  min-height:50px;
+  border:2px solid var(--ink);
+  border-radius:7px;
+  background:#fff9e9;
+  box-shadow:3px 4px #3e345680;
+}
+.exploration-return:hover { background:#f7ecff; }
+.exploration-return svg { width:24px; padding:3px; background:#ede1ff; border:1px solid var(--ink); border-radius:3px; }
+.exploration-return-copy { display:grid; text-align:left; gap:2px; font-size:10px; font-weight:800; line-height:1; }
+.exploration-return-copy strong { font:700 17px/.95 var(--pixel); }
+.exploration-return-meter { grid-column:1/-1; height:5px; border:1px solid var(--ink); border-radius:2px; background:linear-gradient(to right,#7548aa var(--explored),#e5d9ec var(--explored)); }
+.exploration-return-complete { background:#fff1ad; }
+footer { padding-right:max(111px,calc((100% - 1150px)/2)); }
