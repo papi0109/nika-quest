@@ -10,13 +10,13 @@ import { House } from './game/House'
 import { Sprite } from './game/Sprites'
 import { Particles } from './game/Particles'
 import { areas } from './data/content'
-import { parseProgress, progressKey, readLocal, visit, writeLocal, type AreaId } from './game/progress'
+import { readLocal, visit, writeLocal, type AreaId } from './game/progress'
 
 const motionKey = 'nika-quest:motion'
 const chestKey = 'nika-quest:chest'
 
 function App() {
-  const [visited, setVisited] = useState(() => parseProgress(readLocal(progressKey)))
+  const [visited, setVisited] = useState<AreaId[]>([])
   const [motion, setMotion] = useState(() => readLocal(motionKey) !== 'off')
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [message, setMessage] = useState<Message | null>(null)
@@ -60,13 +60,22 @@ function App() {
         }
       }
     }, {rootMargin:'-8% 0px -46% 0px'})
-    document.querySelectorAll('.section-title').forEach(heading => sectionObserver.observe(heading))
+    const startExploring = () => {
+      if (window.scrollY <= 0) return
+      document.querySelectorAll('.section-title').forEach(heading => sectionObserver.observe(heading))
+      window.removeEventListener('scroll',startExploring)
+    }
+    window.addEventListener('scroll',startExploring,{passive:true})
+    startExploring()
     markHash()
     if (location.hash) requestAnimationFrame(() => areas.find(area => '#' + area.id === location.hash) && document.getElementById(location.hash.slice(1))?.scrollIntoView())
     window.addEventListener('hashchange',markHash)
-    return () => { sectionObserver.disconnect(); window.removeEventListener('hashchange',markHash) }
+    return () => {
+      sectionObserver.disconnect()
+      window.removeEventListener('scroll',startExploring)
+      window.removeEventListener('hashchange',markHash)
+    }
   }, [])
-  useEffect(() => writeLocal(progressKey, JSON.stringify(visited)), [visited])
   useEffect(() => {
     const profile = document.getElementById('home')
     if (!profile) return
@@ -190,6 +199,13 @@ function App() {
   function openWelcome() {
     setMessage({ title:complete ? 'QUEST CLEAR!' : 'ようこそ、旅人さん！', eyebrow:'NIKA-SAN', content:<p>{complete ? 'すべてのエリアを探索しました。冒険の記録を読んでくれてありがとう！' : 'こんにちは、ニカさんです。街の建物から、スキルやこれまでのクエストをのぞいてみてください。'}</p> })
   }
+}
+
+const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+if (navigation?.type === 'reload') {
+  history.scrollRestoration = 'manual'
+  if (location.hash) history.replaceState(history.state,'',location.pathname + location.search)
+  window.scrollTo(0,0)
 }
 
 createRoot(document.getElementById('root')!).render(<App/>)
