@@ -19,7 +19,6 @@ export function Portfolio({ open }: {open:(message:Message)=>void}) {
       <div className="identity"><div className="portrait"><Sprite kind="hero"/></div><div><h3>Nika-san</h3><p>{profile.role}</p><span className="badge">◎ {profile.mbti}</span></div></div>
       <p className="tagline">{profile.tagline}</p>
       <div className="intro">{profile.intro.map(line => <p key={line}>{line}</p>)}</div>
-      <ul className="chips">{profile.traits.map(trait => <li key={trait}>{trait}</li>)}</ul>
     </Panel>
     <Panel id="lab" className="lab-panel">
       <SectionTitle id="lab" label="SKILL INVENTORY" title="技術スキル" icon="flask"/>
