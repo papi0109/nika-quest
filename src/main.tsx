@@ -26,10 +26,13 @@ function App() {
   const [greeting, setGreeting] = useState(0)
   const [chest, setChest] = useState(() => readLocal(chestKey) === 'open')
   const [sceneVisible, setSceneVisible] = useState(true)
+  const [showReturn, setShowReturn] = useState(false)
+  const brand = useRef<HTMLAnchorElement>(null)
   const timer = useRef<number>(0)
   const scene = useRef<HTMLDivElement>(null)
   const animate = motion && !reduced
   const complete = visited.length === areas.length
+  const exploredPercent = Math.round(100 * visited.length / areas.length)
 
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)')
@@ -64,6 +67,33 @@ function App() {
     return () => { sectionObserver.disconnect(); window.removeEventListener('hashchange',markHash) }
   }, [])
   useEffect(() => writeLocal(progressKey, JSON.stringify(visited)), [visited])
+  useEffect(() => {
+    const profile = document.getElementById('home')
+    if (!profile) return
+    let visible = false
+    const update = () => {
+      const atProfile = profile.getBoundingClientRect().top <= 24
+      if (atProfile !== visible) {
+        visible = atProfile
+        setShowReturn(visible)
+      }
+    }
+    update()
+    window.addEventListener('scroll',update,{passive:true})
+    window.addEventListener('resize',update)
+    return () => {
+      window.removeEventListener('scroll',update)
+      window.removeEventListener('resize',update)
+    }
+  }, [])
+
+  function returnToTop() {
+    clearTimeout(timer.current)
+    setWalking(false)
+    if (location.hash !== '#top') history.pushState(null,'','#top')
+    brand.current?.focus({preventScroll:true})
+    window.scrollTo({top:0, behavior:animate ? 'smooth' : 'instant'})
+  }
 
   function navigate(event:MouseEvent<HTMLAnchorElement>, id:AreaId, index:number) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
@@ -87,7 +117,7 @@ function App() {
     <a href="#home" className="skip">プロフィールへ移動</a>
     <header className="topbar" id="top">
       <div className="topbar-inner">
-        <a className="brand" href="#top"><span className="brand-icon"><Icon name="sword"/></span> NIKA QUEST</a>
+        <a className="brand" href="#top" ref={brand}><span className="brand-icon"><Icon name="sword"/></span> NIKA QUEST</a>
         <div className="top-controls"><span className="status-tag"><i/> ADVENTURE LOG</span>
           <button className="motion-button" aria-pressed={animate} disabled={reduced} onClick={() => {
             setMotion(!motion)
@@ -147,6 +177,13 @@ function App() {
       </div>
     </main>
     <footer><span>NIKA QUEST</span><a href="#top">街の入口へ ↑</a></footer>
+    {showReturn && <button type="button" className={`exploration-return ${complete ? 'exploration-return-complete' : ''}`}
+      aria-label={`ページ上部へ戻る。探索進捗 ${exploredPercent}%（${visited.length}/${areas.length}）`}
+      onClick={returnToTop}>
+      <Icon name="arrow-up"/>
+      <span className="exploration-return-copy" aria-hidden="true"><span>探索進捗</span><strong>{exploredPercent}%</strong></span>
+      <span className="exploration-return-meter" aria-hidden="true" style={{'--explored':`${exploredPercent}%`} as CSSProperties}/>
+    </button>}
     {message && <Dialog message={message} onClose={() => setMessage(null)}/>}
   </div>
 
