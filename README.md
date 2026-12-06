@@ -42,7 +42,7 @@ E2Eはビルド済みの `dist/` を検証します。既存のChromiumを使う
 | `src/styles/`, `public/` | スタイル、favicon、OGP、クローラー用ファイル |
 | `tests/`, `.github/workflows/` | ユニット・E2EテストとPages配信 |
 
-スキルは対応カテゴリの `items` に名称と用途を追加します。経歴は `chapters` に期間順で追加し、現職は末尾に置きます。実績は `quests` に匿名化した概要、担当、関連技術、アイコンを追加します。背景を差し替えるときは圧縮したWebPを置き、OGP画像も更新してください。スプライトは `Sprites.tsx` の配色とピクセル配列で編集できます。
+スキルは対応カテゴリの `items` に名称と用途を追加します。経歴は `chapters` に期間順で追加し、現職は末尾に置きます。実績は `quests` に匿名化した概要、担当、関連技術、アイコンを追加します。背景を差し替えるときは圧縮したWebPを置き、OGP画像も更新してください。冒険者は `src/assets/glasses-adventurer.png` の透過ドット絵を使っています。猫のスプライトは `Sprites.tsx` の配色とピクセル配列で編集できます。
 
 ## GitHub Pages
 
