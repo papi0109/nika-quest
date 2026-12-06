@@ -51,7 +51,12 @@ test('building navigation, dialogs, exploration, motion and treasure', async ({p
   await page.reload()
   await expect(page.getByRole('button',{name:'モーション OFF'})).toHaveAttribute('aria-pressed','false')
   await expect(page.getByRole('button',{name:'発見した宝箱を見る'})).toHaveCount(1)
-  await expect(page.getByRole('status',{name:'探索進捗 5/5'})).toHaveCount(1)
+  await expect(page.getByRole('status',{name:'探索進捗 0/5'})).toBeVisible()
+  await expect(page).not.toHaveURL(/#/)
+  await expect(page.getByRole('button',{name:/QUEST CLEAR!/})).toHaveCount(0)
+  await page.getByRole('link',{name:/INN —/}).click()
+  await expect(page.getByRole('button',{name:/探索進捗 [1-9][0-9]+%/})).toBeVisible()
+  expect(await page.evaluate(() => localStorage.getItem('nika-quest:visited'))).toBeNull()
 })
 
 test('honors reduced motion and opens the career chapter', async ({page}) => {
@@ -94,4 +99,13 @@ test('floating return follows exploration progress and returns focus to the top'
   await expect(page.locator('.brand')).toBeFocused()
   await expect(back).toHaveCount(0)
   await expect(page.getByRole('status',{name:'探索進捗 2/5'})).toBeVisible()
+})
+
+test('reload starts at zero even when the profile fits on the opening screen', async ({page}) => {
+  await page.setViewportSize({width:1440,height:1800})
+  await page.goto('./#inn')
+  await expect(page.getByRole('status',{name:/探索進捗 [1-5]\/5/})).toHaveCount(1)
+  await page.reload()
+  await expect(page.getByRole('status',{name:'探索進捗 0/5'})).toBeVisible()
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
 })

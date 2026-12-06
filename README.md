@@ -6,7 +6,7 @@
 
 ## デザインと技術
 
-クリーム色の会話ウィンドウ、建物型ナビゲーション、独立したキャラクタースプライトで、明るい2D RPGの街を構成しています。React、TypeScript、Vite、HTML、CSS、SVG、Canvas APIとrequestAnimationFrameを使用します。探索進捗と演出設定はブラウザに保存します。サーバーやAPIの設定は不要です。
+クリーム色の会話ウィンドウ、建物型ナビゲーション、独立したキャラクタースプライトで、明るい2D RPGの街を構成しています。React、TypeScript、Vite、HTML、CSS、SVG、Canvas APIとrequestAnimationFrameを使用します。探索進捗はページを再読み込みすると0%に戻ります。モーション設定と宝箱の発見状態はブラウザに保存します。サーバーやAPIの設定は不要です。
 
 ## ローカル開発
 
