@@ -13,7 +13,6 @@ import { areas } from './data/content'
 import { readLocal, visit, writeLocal, type AreaId } from './game/progress'
 
 const motionKey = 'nika-quest:motion'
-const chestKey = 'nika-quest:chest'
 
 function App() {
   const [visited, setVisited] = useState<AreaId[]>([])
@@ -24,7 +23,7 @@ function App() {
   const [walking, setWalking] = useState(false)
   const [catBounce, setCatBounce] = useState(0)
   const [greeting, setGreeting] = useState(0)
-  const [chest, setChest] = useState(() => readLocal(chestKey) === 'open')
+  const [chest, setChest] = useState(false)
   const [sceneVisible, setSceneVisible] = useState(true)
   const [showReturn, setShowReturn] = useState(false)
   const brand = useRef<HTMLAnchorElement>(null)
@@ -166,7 +165,6 @@ function App() {
           </svg>
           <button className={`treasure ${chest ? 'treasure-open' : ''}`} aria-label={chest ? '発見した宝箱を見る' : '隠し宝箱を開ける'} onClick={() => {
             setChest(true)
-            writeLocal(chestKey,'open')
             setMessage({title:'旅人のしおりを手に入れた！',eyebrow:'TREASURE FOUND',content:<p>寄り道の先で、新しい発見がありますように。白い猫もあなたの旅を応援しています。</p>})
           }}><Icon name="chest"/></button>
         </div>
