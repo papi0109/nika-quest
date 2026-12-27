@@ -183,7 +183,7 @@ function App() {
         <Portfolio open={setMessage}/>
       </div>
     </main>
-    <footer><span>NIKA QUEST</span><a href="#top">街の入口へ ↑</a></footer>
+    <footer><span>NIKA QUEST</span></footer>
     {showReturn && <button type="button" className={`exploration-return ${complete ? 'exploration-return-complete' : ''}`}
       aria-label={`ページ上部へ戻る。探索進捗 ${exploredPercent}%（${visited.length}/${areas.length}）`}
       onClick={returnToTop}>
