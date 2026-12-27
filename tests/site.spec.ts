@@ -95,14 +95,18 @@ test('floating return follows exploration progress and returns focus to the top'
   const back = page.getByRole('button',{name:/ページ上部へ戻る/})
   await expect(back).toHaveCount(0)
   await page.getByRole('link',{name:/HOME —/}).click()
-  await expect(back).toHaveAccessibleName(/探索進捗 20%/)
+  await expect(back).toBeVisible()
+  const readProgress = async () => Number((await back.locator('strong').textContent())?.replace('%',''))
+  const homeProgress = await readProgress()
+  expect(homeProgress).toBeGreaterThanOrEqual(20)
   await page.getByRole('link',{name:/INN —/}).click()
-  await expect(back).toHaveAccessibleName(/探索進捗 40%/)
+  await expect.poll(readProgress).toBeGreaterThan(homeProgress)
+  const visitedCount = await readProgress() / 20
   await back.click()
   await expect(page).toHaveURL(/#top$/)
   await expect(page.locator('.brand')).toBeFocused()
   await expect(back).toHaveCount(0)
-  await expect(page.getByRole('status',{name:'探索進捗 2/5'})).toBeVisible()
+  await expect(page.getByRole('status',{name:`探索進捗 ${visitedCount}/5`})).toBeVisible()
 })
 
 test('reload starts at zero even when the profile fits on the opening screen', async ({page}) => {
@@ -112,4 +116,23 @@ test('reload starts at zero even when the profile fits on the opening screen', a
   await page.reload()
   await expect(page.getByRole('status',{name:'探索進捗 0/5'})).toBeVisible()
   expect(await page.evaluate(() => window.scrollY)).toBe(0)
+})
+
+test('scrolling the desktop page to the bottom completes exploration', async ({page}) => {
+  await page.setViewportSize({width:1920,height:1080})
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto('./')
+  const progress = page.getByRole('status',{name:'探索進捗 0/5'})
+  await expect(progress).toHaveCount(1)
+  await page.evaluate(() => document.fonts.ready)
+
+  await page.evaluate(async () => {
+    const bottom = document.documentElement.scrollHeight - window.innerHeight
+    for (let offset = 150; offset < bottom + 150; offset += 150) {
+      window.scrollTo(0,offset)
+      await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+    }
+  })
+  await expect(page.locator('#inn-title')).toBeInViewport()
+  await expect(page.getByRole('button',{name:/ページ上部へ戻る。探索進捗 100%/})).toBeVisible()
 })

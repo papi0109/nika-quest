@@ -51,14 +51,14 @@ function App() {
     }
     const sectionObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue
+        if (entry.intersectionRatio < 0.5) continue
         const section = entry.target.closest('section')
         if (section) {
           section.classList.add('revealed')
           setVisited(current => visit(current,section.id as AreaId))
         }
       }
-    }, {rootMargin:'-8% 0px -46% 0px'})
+    }, {threshold:0.5})
     const startExploring = () => {
       if (window.scrollY <= 0) return
       document.querySelectorAll('.section-title').forEach(heading => sectionObserver.observe(heading))
